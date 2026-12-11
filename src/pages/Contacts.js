@@ -2,6 +2,19 @@ import React from "react";
 import { Container, Row, Col } from "react-bootstrap";
 
 function Contacts() {
+  const contacts = [
+    {
+      title: "Hon. President",
+      name: "Avril Clark",
+      email: "president@doncastergardenclubaus.com",
+    },
+    {
+      title: "Hon. Secretary",
+      name: "Virginia Roberts",
+      email: "secretary@doncastergardenclubaus.com",
+    },
+  ];
+
   return (
     <div className="dgc-page">
       <section className="dgc-simple-hero">
@@ -20,22 +33,18 @@ function Contacts() {
             <Col lg={10} xl={9}>
               <div className="dgc-document-card">
                 <div className="dgc-contact-list">
-                  <div className="dgc-contact-item">
-                    <p className="dgc-contact-label">Hon. President</p>
-                    <h3>Avril Clark</h3>
-                    <p>Phone: 0402 478 302</p>
-                  </div>
-
-                  <div className="dgc-contact-item">
-                    <p className="dgc-contact-label">Hon. Secretary</p>
-                    <h3>Virginia Roberts</h3>
-                    <p>
-                      Email:{" "}
-                      <a href="mailto:doncastergardenclubinc@gmail.com">
-                        doncastergardenclubinc@gmail.com
-                      </a>
-                    </p>
-                  </div>
+                  {contacts.map((contact) => (
+                    <div className="dgc-contact-item" key={contact.email}>
+                      <p className="dgc-contact-label">{contact.title}</p>
+                      <h3>{contact.name}</h3>
+                      <p>
+                        Email:{" "}
+                        <a href={`mailto:${contact.email}`}>
+                          {contact.email}
+                        </a>
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </Col>

@@ -1,6 +1,7 @@
 import React from "react";
 
 const Home = React.lazy(() => import("../pages/Home"));
+const SupportersAffiliations = React.lazy(() => import("../pages/SupportersAffiliations"));
 const About = React.lazy(() => import("../pages/About"));
 const Calendar = React.lazy(() => import("../pages/Calendar"));
 const Newsletters = React.lazy(() => import("../pages/Newsletters"));
@@ -21,6 +22,10 @@ export const router = [
   {
     path: "/",
     element: Home,
+  },
+  {
+    path: "/supporters-affiliations",
+    element: SupportersAffiliations,
   },
   {
     path: "/about",

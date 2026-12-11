@@ -16,6 +16,7 @@ function Newsletters() {
   }, []);
   const newsletters = {
     2026: [
+      "DGC Newsletter December 2026.pdf",
       "DGC Newsletter November 2026.pdf",
       "DGC Newsletter October 2026.pdf",
       "DGC Newsletter September 2026.pdf",
