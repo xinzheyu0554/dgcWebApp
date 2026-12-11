@@ -64,3 +64,4 @@ CREATE TABLE IF NOT EXISTS dgc_gallery_images (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 CREATE INDEX IF NOT EXISTS dgc_gallery_album_idx ON dgc_gallery_images(album, uploaded_at DESC);
+

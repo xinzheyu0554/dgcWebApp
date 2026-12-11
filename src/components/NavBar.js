@@ -59,6 +59,11 @@ function NavBar() {
             <LinkContainer to="/speakers">
               <Nav.Link className="dgc-navbar__link">Speakers presentation</Nav.Link>
             </LinkContainer>
+            <LinkContainer to="/supporters-affiliations">
+              <Nav.Link className="dgc-navbar__link">
+                Supporters &amp; Affiliations
+              </Nav.Link>
+            </LinkContainer>
             <LinkContainer to="/contacts">
               <Nav.Link className="dgc-navbar__link">Contacts</Nav.Link>
             </LinkContainer>

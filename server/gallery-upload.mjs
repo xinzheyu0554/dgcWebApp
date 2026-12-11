@@ -7,7 +7,6 @@ const albums = new Set(['plants', 'events']);
 
 export async function uploadGalleryPhoto(sql, request, user) {
   const fail = (message, status = 400) => Response.json({error:message},{status,headers:{'Cache-Control':'no-store'}});
-  if (!user) return fail('Sign in to upload photos.',401);
   if (!(request.headers.get('content-type')||'').includes('application/json')) return fail('Expected JSON upload.');
   if (Number(request.headers.get('content-length')||0) > 3_100_000) return fail('Photo is too large (2 MB maximum).',413);
   let data;

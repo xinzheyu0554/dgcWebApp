@@ -7,7 +7,6 @@ import {
   ModalCloseButton, useDisclosure,
 } from "@chakra-ui/react";
 import useQuery from "../hooks/useQuery";
-import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
 
 const LEGACY_URL = "/images";
@@ -50,7 +49,6 @@ function toDataUrl(file) {
 }
 
 export default function Posts({ album }) {
-  const { user } = useAuth();
   const toast=useToast();
   const {isOpen,onOpen,onClose}=useDisclosure();
   const [refetch,setRefetch]=useState(0);
@@ -92,7 +90,6 @@ export default function Posts({ album }) {
   function closeForm(){if(uploading)return;onClose();setFile(null);setTitle('');setDescription('');setError('');}
   async function submit(event){
     event.preventDefault();
-    if (!user) return setError('Please sign in to upload.');
     if(!file||!['image/jpeg','image/png'].includes(file.type))return setError('Select a JPG or PNG image.');
     if(file.size>MAX_BYTES)return setError('Images must be 2 MB or smaller.');
     if(!title.trim()||title.trim().length>160)return setError('Enter a title (up to 160 characters).');
@@ -111,8 +108,9 @@ export default function Posts({ album }) {
 
   return <Box>
     <Box display="flex" alignItems="center" gap={3} mb={4} flexWrap="wrap">
-      {user ? <Button onClick={onOpen} colorScheme="green" borderRadius="12px">Upload Image</Button>
-        : <Text fontSize="sm" color="gray.600"><Link as={RouterLink} to="/login" color="green.600">Sign in</Link> to upload a photo.</Text>}
+      <Button onClick={onOpen} colorScheme="green" borderRadius="12px">
+        Upload Image
+      </Button>
       <Text fontSize="sm" color="gray.600">{album.albumTitle} · Newest first · JPG / PNG only</Text>
     </Box>
     {legacyError && !urls.length && <Text color="red.500">Unable to load photos.</Text>}
@@ -126,7 +124,29 @@ export default function Posts({ album }) {
       <Collapse in={showArchive} animateOpacity><Box mt={4}><Text fontSize="lg" fontWeight="800" mb={3}>Archive</Text>{renderGrid(archive)}</Box></Collapse>
     </Box>}
     <Modal isOpen={isOpen} onClose={closeForm} size="lg" isCentered>
-      <ModalOverlay/><ModalContent as="form" onSubmit={submit} color="gray.800">
+      <ModalOverlay bg="blackAlpha.600"/>
+      <ModalContent
+        as="form"
+        onSubmit={submit}
+        bg="white"
+        color="gray.800"
+        sx={{
+          "label": { color: "#334155" },
+          "input": {
+            background: "#ffffff",
+            color: "#0f172a",
+            borderColor: "#cbd5e1",
+          },
+          "textarea": {
+            background: "#ffffff",
+            color: "#0f172a",
+            borderColor: "#cbd5e1",
+          },
+          "input::placeholder, textarea::placeholder": {
+            color: "#64748b",
+          },
+        }}
+      >
         <ModalHeader>Upload {album.albumTitle} photo</ModalHeader><ModalCloseButton isDisabled={uploading}/>
         <ModalBody display="grid" gap={4}>
           <FormControl isRequired><FormLabel>Image (JPG / PNG, up to 2 MB)</FormLabel>
